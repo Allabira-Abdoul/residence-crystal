@@ -1,0 +1,90 @@
+# ==========================================
+# Dependencies
+# ==========================================
+**/node_modules/
+.pnp.*
+
+# ==========================================
+# Build outputs
+# ==========================================
+**/dist/
+**/out/
+**/out-tsc/
+**/build/
+**/tmp/
+**/bazel-out/
+
+# Angular
+**/.angular/
+
+# ==========================================
+# Generated files and caches
+# ==========================================
+**/.cache/
+**/.vite/
+**/.eslintcache
+**/*.tsbuildinfo
+**/.sass-cache/
+
+# Prisma generated client
+**/src/generated/prisma/
+
+# ==========================================
+# Logs
+# ==========================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==========================================
+# Environment variables and secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Private keys and certificates
+*.pem
+*.key
+
+# ==========================================
+# Test results and coverage
+# ==========================================
+**/coverage/
+**/.nyc_output/
+**/test-results/
+**/playwright-report/
+**/e2e/test-output/
+
+# ==========================================
+# IDE and editors
+# ==========================================
+.idea/
+.project
+.classpath
+.settings/
+*.swp
+*.swo
+.history/
+
+# VS Code: retain shareable workspace configuration
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# ==========================================
+# Operating system
+# ==========================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==========================================
+# Deployment and local tooling
+# ==========================================
+.vercel/
