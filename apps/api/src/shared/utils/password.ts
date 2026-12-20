@@ -1,7 +1,7 @@
 import * as argon2 from 'argon2';
 
 const options = {
-  type: argon2.argon2id,
+  type: argon2.argon2id as 0 | 1 | 2,
   memoryCost: 19456, // 19 MiB
   timeCost: 2,
   parallelism: 1,
