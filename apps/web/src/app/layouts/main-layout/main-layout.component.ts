@@ -47,6 +47,7 @@ export class MainLayoutComponent implements OnInit {
           route: '/admin-action-requests',
           ready: true,
         },
+        { label: isFr ? 'Paramètres' : 'Settings', route: '/settings', ready: true },
       );
       return items;
     }
@@ -62,6 +63,7 @@ export class MainLayoutComponent implements OnInit {
         { label: n.expenses, route: '/expenses', ready: false },
         { label: n.accounting, route: '/accounting', ready: false },
         { label: n.reports, route: '/reports', ready: false },
+        { label: isFr ? 'Paramètres' : 'Settings', route: '/settings', ready: true },
       );
       return items;
     }
@@ -73,6 +75,7 @@ export class MainLayoutComponent implements OnInit {
         { label: n.bookings, route: '/bookings', ready: false },
         { label: n.payments, route: '/payments', ready: false },
         { label: n.expenses, route: '/expenses', ready: false },
+        { label: isFr ? 'Paramètres' : 'Settings', route: '/settings', ready: true },
       );
       return items;
     }
@@ -83,6 +86,7 @@ export class MainLayoutComponent implements OnInit {
         { label: n.expenses, route: '/expenses', ready: false },
         { label: n.accounting, route: '/accounting', ready: false },
         { label: n.reports, route: '/reports', ready: false },
+        { label: isFr ? 'Paramètres' : 'Settings', route: '/settings', ready: true },
       );
       return items;
     }

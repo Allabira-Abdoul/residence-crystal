@@ -15,6 +15,13 @@ export const routes: Routes = [
           import('./core/auth/pages/login/login.component').then((m) => m.LoginComponent),
       },
       {
+        path: 'accept-invitation',
+        loadComponent: () =>
+          import('./core/auth/pages/accept-invitation/accept-invitation.component').then(
+            (m) => m.AcceptInvitationComponent,
+          ),
+      },
+      {
         path: '',
         pathMatch: 'full',
         redirectTo: 'login',
@@ -51,6 +58,13 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/admin-action-requests/pages/admin-requests-page.component').then(
             (m) => m.AdminRequestsPageComponent,
+          ),
+      },
+      {
+        path: 'settings',
+        loadComponent: () =>
+          import('./features/settings/account-settings-page.component').then(
+            (m) => m.AccountSettingsPageComponent,
           ),
       },
       {
