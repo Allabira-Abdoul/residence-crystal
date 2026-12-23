@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { I18nService } from '../../../i18n/i18n.service';
-import { AuthApiService } from '../../services/auth-api.service';
+import { AuthService } from '../../auth.service';
 
 @Component({
   selector: 'app-login',
@@ -12,7 +12,7 @@ import { AuthApiService } from '../../services/auth-api.service';
 })
 export class LoginComponent {
   private readonly fb = inject(FormBuilder);
-  private readonly authApi = inject(AuthApiService);
+  private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   protected readonly i18n = inject(I18nService);
 
@@ -39,7 +39,7 @@ export class LoginComponent {
     this.hasError.set(false);
 
     const credentials = this.loginForm.getRawValue();
-    this.authApi.login(credentials).subscribe({
+    this.auth.login(credentials).subscribe({
       next: () => {
         this.isSubmitting.set(false);
         this.router.navigate(['/dashboard']);

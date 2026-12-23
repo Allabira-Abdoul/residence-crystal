@@ -8,6 +8,7 @@ import { authRouter } from './modules/auth/auth.routes.js';
 import { usersRouter } from './modules/users/users.routes.js';
 import { propertiesRouter } from './modules/properties/properties.routes.js';
 import { adminActionRequestsRouter } from './modules/admin-action-requests/admin-action-requests.routes.js';
+import { openApiDocument } from './openapi.js';
 
 export function createApp() {
   const app = express();
@@ -29,6 +30,17 @@ export function createApp() {
       status: 'ok',
       application: 'Residence Crystal API',
     });
+  });
+
+  app.get('/api/openapi.json', (_req, res) => {
+    res.json(openApiDocument);
+  });
+  app.get('/api/docs', (_req, res) => {
+    res.type('html').send(`<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Residence Crystal API docs</title><link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css"></head>
+<body><div id="swagger-ui"></div><script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+<script>SwaggerUIBundle({url:'/api/openapi.json',dom_id:'#swagger-ui',withCredentials:true});</script></body></html>`);
   });
 
   app.use(sessionMiddleware);

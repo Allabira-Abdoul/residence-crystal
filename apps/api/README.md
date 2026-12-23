@@ -31,6 +31,10 @@ Backend user management and role-based access control using Node.js, Express 5, 
 
 ## API Endpoints
 
+### Interactive API documentation
+
+When the API is running, open `/api/docs` for the Swagger UI or `/api/openapi.json` to download the OpenAPI 3.0 specification. Authenticated operations use the session cookie created by login.
+
 ### Auth (`/api/auth`)
 - `POST /api/auth/login` — Authenticate with email/password (regenerates session, sets HTTP-only cookie).
 - `POST /api/auth/logout` — Destroy session and clear cookie.

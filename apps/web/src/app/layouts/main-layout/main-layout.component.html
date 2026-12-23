@@ -8,7 +8,7 @@
       <div class="brand-mark">RC</div>
       <div>
         <div class="brand-title">{{ i18n.dict().common.brandName }}</div>
-        <div class="brand-sub">{{ i18n.dict().common.brandSub }}</div>
+        <div class="brand-sub">{{ auth.role() ?? i18n.dict().common.brandSub }}</div>
       </div>
     </div>
 
@@ -33,9 +33,9 @@
     </nav>
 
     <div class="sidebar-footer">
-      <a routerLink="/auth/login" class="signout-link" (click)="closeSidebar()">
+      <button type="button" class="signout-link" (click)="signOut()" style="width: 100%; border: none; cursor: pointer;">
         {{ i18n.dict().common.signOut }}
-      </a>
+      </button>
     </div>
   </aside>
 
@@ -51,18 +51,22 @@
           ☰
         </button>
 
-        <div class="property-switcher">
-          <label for="property-select" class="sr-only">{{ i18n.dict().common.activeProperty }}</label>
-          <select
-            id="property-select"
-            [value]="selectedProperty()"
-            (change)="onPropertyChange($event)"
-          >
-            @for (property of properties(); track property.id) {
-              <option [value]="property.id">{{ property.name }}</option>
-            }
-          </select>
-        </div>
+        @if (!permissions.isAdmin() && propertyContext.properties().length > 0) {
+          <div class="property-switcher">
+            <label for="property-select" class="sr-only">{{ i18n.dict().common.activeProperty }}</label>
+            <select
+              id="property-select"
+              [value]="propertyContext.selectedPropertyId() ?? ''"
+              (change)="onPropertyChange($event)"
+            >
+              @for (property of propertyContext.properties(); track property.id) {
+                <option [value]="property.id">{{ property.name }}</option>
+              }
+            </select>
+          </div>
+        } @else if (permissions.isAdmin()) {
+          <span class="tz-pill">Platform Admin</span>
+        }
       </div>
 
       <div class="topbar-right">
@@ -84,9 +88,9 @@
         </div>
 
         <span class="tz-pill">{{ i18n.dict().common.timezonePill }}</span>
-        <a routerLink="/auth/login" class="avatar-chip" [title]="i18n.dict().common.account">
-          OW
-        </a>
+        <span class="avatar-chip" [title]="auth.user()?.email ?? i18n.dict().common.account">
+          {{ userInitials() }}
+        </span>
       </div>
     </header>
 
