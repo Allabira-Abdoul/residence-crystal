@@ -1,0 +1,102 @@
+<div class="dashboard">
+  <header class="page-header">
+    <div>
+      <h1>{{ i18n.dict().dashboard.title }}</h1>
+      <p>{{ i18n.dict().dashboard.subtitle }}</p>
+    </div>
+
+    <div
+      class="period-switch"
+      role="group"
+      [attr.aria-label]="i18n.dict().dashboard.periodGroupLabel"
+    >
+      @for (period of periods(); track period.id) {
+        <button
+          type="button"
+          [class.active]="selectedPeriod() === period.id"
+          (click)="selectPeriod(period.id)"
+        >
+          {{ period.label }}
+        </button>
+      }
+    </div>
+  </header>
+
+  <section class="accounting-banner">
+    <strong>{{ i18n.dict().dashboard.previewLabel }}</strong>
+    {{ i18n.dict().dashboard.previewBeforeEm }}
+    <em>{{ i18n.dict().dashboard.previewEm }}</em>{{ i18n.dict().dashboard.previewAfterEm }}
+  </section>
+
+  <section [attr.aria-label]="i18n.dict().dashboard.kpiSectionLabel" class="kpi-grid">
+    @for (card of summaryCards(); track card.label) {
+      <article
+        class="kpi-card"
+        [class.positive]="card.tone === 'positive'"
+        [class.warning]="card.tone === 'warning'"
+      >
+        <div class="kpi-label">{{ card.label }}</div>
+        <div class="kpi-value">{{ card.value }}</div>
+        <div class="kpi-hint">{{ card.hint }}</div>
+      </article>
+    }
+  </section>
+
+  <div class="lower-grid">
+    <section class="panel">
+      <div class="panel-header">
+        <h2>{{ i18n.dict().dashboard.allocation.title }}</h2>
+        <span class="pill">{{ i18n.dict().dashboard.allocation.pill }}</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>{{ i18n.dict().dashboard.allocation.colNight }}</th>
+              <th>{{ i18n.dict().dashboard.allocation.colDate }}</th>
+              <th>{{ i18n.dict().dashboard.allocation.colWeek }}</th>
+              <th class="num">{{ i18n.dict().dashboard.allocation.colRevenue }}</th>
+              <th>{{ i18n.dict().dashboard.allocation.colStatus }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of nightlyAllocationExample(); track row.night) {
+              <tr>
+                <td>{{ row.night }}</td>
+                <td>{{ row.date }}</td>
+                <td>{{ row.week }}</td>
+                <td class="num">{{ row.amount }}</td>
+                <td>
+                  <span
+                    class="status-badge"
+                    [class.earned]="row.statusKey === 'earned'"
+                    [class.advance]="row.statusKey === 'advance'"
+                  >
+                    {{ row.status }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>{{ i18n.dict().dashboard.occupancy.title }}</h2>
+      </div>
+      <ul class="metric-list">
+        @for (metric of occupancyMetrics(); track metric.label) {
+          <li>
+            <span class="metric-label">{{ metric.label }}</span>
+            <span class="metric-value">{{ metric.value }}</span>
+          </li>
+        }
+      </ul>
+      <p class="panel-note">
+        {{ i18n.dict().dashboard.occupancy.note }}
+      </p>
+    </section>
+  </div>
+</div>

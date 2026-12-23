@@ -1,0 +1,97 @@
+<div class="app-shell">
+  @if (sidebarOpen()) {
+    <div class="sidebar-backdrop" (click)="closeSidebar()"></div>
+  }
+
+  <aside class="sidebar" [class.open]="sidebarOpen()">
+    <div class="sidebar-brand">
+      <div class="brand-mark">RC</div>
+      <div>
+        <div class="brand-title">{{ i18n.dict().common.brandName }}</div>
+        <div class="brand-sub">{{ i18n.dict().common.brandSub }}</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      @for (item of navItems(); track item.route) {
+        @if (item.ready) {
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            class="nav-item"
+            (click)="closeSidebar()"
+          >
+            <span>{{ item.label }}</span>
+          </a>
+        } @else {
+          <span class="nav-item disabled" [title]="i18n.dict().common.soon">
+            <span>{{ item.label }}</span>
+            <span class="badge-soon">{{ i18n.dict().common.soon }}</span>
+          </span>
+        }
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      <a routerLink="/auth/login" class="signout-link" (click)="closeSidebar()">
+        {{ i18n.dict().common.signOut }}
+      </a>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button
+          type="button"
+          class="menu-btn"
+          (click)="toggleSidebar()"
+          [attr.aria-label]="i18n.dict().common.toggleNavigation"
+        >
+          ☰
+        </button>
+
+        <div class="property-switcher">
+          <label for="property-select" class="sr-only">{{ i18n.dict().common.activeProperty }}</label>
+          <select
+            id="property-select"
+            [value]="selectedProperty()"
+            (change)="onPropertyChange($event)"
+          >
+            @for (property of properties(); track property.id) {
+              <option [value]="property.id">{{ property.name }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="lang-switch" role="group" [attr.aria-label]="i18n.dict().common.languageLabel">
+          <button
+            type="button"
+            [class.active]="i18n.language() === 'fr'"
+            (click)="setLanguage('fr')"
+          >
+            FR
+          </button>
+          <button
+            type="button"
+            [class.active]="i18n.language() === 'en'"
+            (click)="setLanguage('en')"
+          >
+            EN
+          </button>
+        </div>
+
+        <span class="tz-pill">{{ i18n.dict().common.timezonePill }}</span>
+        <a routerLink="/auth/login" class="avatar-chip" [title]="i18n.dict().common.account">
+          OW
+        </a>
+      </div>
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

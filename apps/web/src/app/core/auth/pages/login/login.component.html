@@ -1,0 +1,64 @@
+<div class="login-page">
+  <div class="login-header">
+    <h2>{{ i18n.dict().login.title }}</h2>
+    <p>{{ i18n.dict().login.subtitle }}</p>
+  </div>
+
+  @if (hasError()) {
+    <div class="alert-error" role="alert">{{ i18n.dict().login.errorBanner }}</div>
+  }
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate class="login-form">
+    <div class="form-field">
+      <label for="email">{{ i18n.dict().login.emailLabel }}</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        [placeholder]="i18n.dict().login.emailPlaceholder"
+        autocomplete="email"
+      />
+      @if (loginForm.controls.email.touched && loginForm.controls.email.invalid) {
+        <span class="field-error">{{ i18n.dict().login.emailError }}</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="password">{{ i18n.dict().login.passwordLabel }}</label>
+      <div class="password-wrapper">
+        <input
+          id="password"
+          [type]="showPassword() ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="••••••••"
+          autocomplete="current-password"
+        />
+        <button
+          type="button"
+          class="toggle-btn"
+          (click)="togglePasswordVisibility()"
+          [attr.aria-label]="
+            showPassword() ? i18n.dict().login.hidePassword : i18n.dict().login.showPassword
+          "
+        >
+          {{ showPassword() ? i18n.dict().login.hidePassword : i18n.dict().login.showPassword }}
+        </button>
+      </div>
+      @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+        <span class="field-error">{{ i18n.dict().login.passwordError }}</span>
+      }
+    </div>
+
+    <button type="submit" class="btn-primary" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? i18n.dict().login.submitting : i18n.dict().login.submit }}
+    </button>
+
+    <button type="button" class="btn-secondary" (click)="previewDashboard()">
+      {{ i18n.dict().login.previewDashboard }}
+    </button>
+  </form>
+
+  <p class="security-note">
+    {{ i18n.dict().login.securityNote }}
+  </p>
+</div>

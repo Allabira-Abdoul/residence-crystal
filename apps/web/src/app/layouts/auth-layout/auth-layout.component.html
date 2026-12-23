@@ -1,0 +1,63 @@
+<div class="auth-shell">
+  <aside class="auth-brand">
+    <div class="brand-header">
+      <div class="brand-mark">RC</div>
+      <div>
+        <h1 class="brand-name">{{ i18n.dict().common.brandName }}</h1>
+        <p class="brand-tagline">{{ i18n.dict().common.brandTagline }}</p>
+      </div>
+    </div>
+
+    <div class="brand-copy">
+      <h2>{{ i18n.dict().authLayout.headline }}</h2>
+      <p>
+        {{ i18n.dict().authLayout.descriptionPrefix }}
+        <strong>{{ i18n.dict().authLayout.earnedRevenueHighlight }}</strong>
+        {{ i18n.dict().authLayout.descriptionMiddle }}
+        <strong>{{ i18n.dict().authLayout.cashFlowHighlight }}</strong>{{ i18n.dict().authLayout.descriptionSuffix }}
+      </p>
+    </div>
+
+    <ul class="brand-highlights">
+      <li>
+        <span class="dot"></span>
+        {{ i18n.dict().authLayout.highlight1 }}
+      </li>
+      <li>
+        <span class="dot"></span>
+        {{ i18n.dict().authLayout.highlight2 }}
+      </li>
+      <li>
+        <span class="dot"></span>
+        {{ i18n.dict().authLayout.highlight3 }}
+      </li>
+    </ul>
+
+    <footer class="brand-footer">
+      <span>{{ i18n.dict().common.timezoneNote }}</span>
+    </footer>
+  </aside>
+
+  <main class="auth-content">
+    <div class="lang-bar" role="group" [attr.aria-label]="i18n.dict().common.languageLabel">
+      <button
+        type="button"
+        [class.active]="i18n.language() === 'fr'"
+        (click)="setLanguage('fr')"
+      >
+        FR
+      </button>
+      <button
+        type="button"
+        [class.active]="i18n.language() === 'en'"
+        (click)="setLanguage('en')"
+      >
+        EN
+      </button>
+    </div>
+
+    <div class="auth-card">
+      <router-outlet />
+    </div>
+  </main>
+</div>
