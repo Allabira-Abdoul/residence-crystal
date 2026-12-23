@@ -1,3 +1,12 @@
+const secured = [{ sessionCookie: [] }];
+const paginationParams: object[] = [
+  { name: 'page', in: 'query', schema: { type: 'integer', minimum: 1, default: 1 } },
+  { name: 'pageSize', in: 'query', schema: { type: 'integer', minimum: 1, default: 20 } },
+];
+const pathParam = (name: string) => ({ name, in: 'path', required: true, schema: { type: 'string' } });
+const body = (schema: string) => ({ required: true, content: { 'application/json': { schema: { $ref: `#/components/schemas/${schema}` } } } });
+const response = (description: string) => ({ description, content: { 'application/json': { schema: { type: 'object', additionalProperties: true } } } });
+
 /** OpenAPI 3.0 contract for the Residence Crystal HTTP API. */
 export const openApiDocument = {
   openapi: '3.0.3',
@@ -103,11 +112,3 @@ export const openApiDocument = {
   },
 } as const;
 
-const secured = [{ sessionCookie: [] }];
-const paginationParams = [
-  { name: 'page', in: 'query', schema: { type: 'integer', minimum: 1, default: 1 } },
-  { name: 'pageSize', in: 'query', schema: { type: 'integer', minimum: 1, default: 20 } },
-];
-const pathParam = (name: string) => ({ name, in: 'path', required: true, schema: { type: 'string' } });
-const body = (schema: string) => ({ required: true, content: { 'application/json': { schema: { $ref: `#/components/schemas/${schema}` } } } });
-const response = (description: string) => ({ description, content: { 'application/json': { schema: { type: 'object', additionalProperties: true } } } });
