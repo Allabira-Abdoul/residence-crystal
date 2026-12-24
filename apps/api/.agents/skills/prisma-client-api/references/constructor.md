@@ -105,7 +105,7 @@ const prisma = new PrismaClient({
   comments: [prismaQueryInsights(), traceContext(), queryTags()],
 })
 
-await withQueryTags({ route: '/api/users', requestId: 'req-123' }, () =>
+await withQueryTags({ route: '/api/v1/users', requestId: 'req-123' }, () =>
   prisma.user.findMany(),
 )
 ```
