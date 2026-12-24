@@ -15,7 +15,7 @@ import {
 })
 export class AdminActionRequestsService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = `${inject(API_BASE_URL)}/admin-action-requests`;
+  private readonly baseUrl = `${inject(API_BASE_URL)}/v1/admin-action-requests`;
 
   listRequests(query?: {
     page?: number;

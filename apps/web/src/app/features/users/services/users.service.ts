@@ -16,7 +16,7 @@ import {
 })
 export class UsersService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = `${inject(API_BASE_URL)}/users`;
+  private readonly baseUrl = `${inject(API_BASE_URL)}/v1/users`;
 
   listUsers(query?: {
     page?: number;

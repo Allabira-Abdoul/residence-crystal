@@ -13,24 +13,24 @@ import {
 })
 export class AuthApiService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = inject(API_BASE_URL);
+  private readonly apiUrl = `${inject(API_BASE_URL)}/v1/auth`;
 
   login(credentials: { email: string; password: string }): Observable<ApiItemResponse<LoginResponseDTO>> {
     return this.http.post<ApiItemResponse<LoginResponseDTO>>(
-      `${this.apiUrl}/auth/login`,
+      `${this.apiUrl}/login`,
       credentials,
     );
   }
 
   logout(): Observable<ApiItemResponse<{ message: string }>> {
     return this.http.post<ApiItemResponse<{ message: string }>>(
-      `${this.apiUrl}/auth/logout`,
+      `${this.apiUrl}/logout`,
       {},
     );
   }
 
   getCurrentUser(): Observable<ApiItemResponse<AuthenticatedUser>> {
-    return this.http.get<ApiItemResponse<AuthenticatedUser>>(`${this.apiUrl}/auth/me`);
+    return this.http.get<ApiItemResponse<AuthenticatedUser>>(`${this.apiUrl}/me`);
   }
 
   acceptInvitation(payload: {
@@ -38,7 +38,7 @@ export class AuthApiService {
     password: string;
   }): Observable<ApiItemResponse<AuthenticatedUser>> {
     return this.http.post<ApiItemResponse<AuthenticatedUser>>(
-      `${this.apiUrl}/auth/accept-invitation`,
+      `${this.apiUrl}/accept-invitation`,
       payload,
     );
   }
@@ -48,7 +48,7 @@ export class AuthApiService {
     newPassword: string;
   }): Observable<ApiItemResponse<{ message: string }>> {
     return this.http.post<ApiItemResponse<{ message: string }>>(
-      `${this.apiUrl}/auth/change-password`,
+      `${this.apiUrl}/change-password`,
       payload,
     );
   }

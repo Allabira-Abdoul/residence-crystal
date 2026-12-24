@@ -19,7 +19,7 @@ import {
 })
 export class PropertiesService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = `${inject(API_BASE_URL)}/properties`;
+  private readonly baseUrl = `${inject(API_BASE_URL)}/v1/properties`;
 
   listProperties(query?: {
     page?: number;
