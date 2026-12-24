@@ -27,7 +27,7 @@
 **/.sass-cache/
 
 # Prisma generated client
-**/src/generated/prisma/
+**/generated/prisma/
 
 # ==========================================
 # Logs
@@ -41,6 +41,7 @@ pnpm-debug.log*
 # ==========================================
 # Environment variables and secrets
 # ==========================================
+**/.env
 .env
 .env.*
 !.env.example
